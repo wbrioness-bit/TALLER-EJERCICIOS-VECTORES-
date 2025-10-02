@@ -1,0 +1,39 @@
+
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Inventario de Tienda</title>
+  <style>
+    body {font-family: Arial; background:#eef; text-align:center; padding:20px;}
+    #resultado {margin:20px auto; padding:15px; width:60%; background:#fff; border-radius:8px; box-shadow:0 0 5px #888;}
+    h1 {color:#003366;}
+  </style>
+</head>
+<body>
+  <h1> Control de Inventario</h1>
+  <p>Ingrese los precios en las ventanas emergentes</p>
+
+  <div id="resultado"></div>
+
+  <script>
+    let vectorPrecios = []; 
+    let total = 0;
+
+    // Guardar precios Vector
+    for (let i = 0; i < 6; i++) {
+      let precio = parseFloat(prompt("Ingrese el precio del producto [" + (i+1) + "]:"));
+      vectorPrecios[i] = precio;
+    }
+
+    // Mostrar resultados
+    let salida = "<h3>Precios ingresados:</h3>";
+    for (let i = 0; i < 6; i++) {
+      salida += "Producto [" + (i+1) + "] = $" + vectorPrecios[i].toFixed(2) + "<br>";
+      total += vectorPrecios[i];
+    }
+
+    salida += "<h3>Total: $" + total.toFixed(2) + "</h3>";
+    document.getElementById("resultado").innerHTML = salida;
+  </script>
+</body>
+</html>

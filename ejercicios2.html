@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promedio de calificaciones</title>
+</head>
+<body>
+
+     <table border="1">
+        <thead>
+            <tr>
+                <!-- Encabezado de la tabla -->
+                <th colspan="4">Promedio de calificaciones</th> <style> th { background-color: #34659a; }</style>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Fila de entrada de notas -->
+            <tr>
+                <td>Ingrese la Nota: </td> 
+                <td><input type="number" id="id-txt-nota"></td> 
+                <td><button id="id-btn-agregar">Agregar</button></td> 
+                <td><button id="id-btn-presentar">Presentar</button></td> 
+            </tr>
+            <!-- Fila para mostrar las notas ingresadas -->
+            <tr>
+                <td colspan="4">
+                    <span id="id-mostrar-notas">Mostrar notas.. </span> 
+                </td>
+            </tr>
+            <!-- Fila para calcular y mostrar el promedio -->
+            <tr>
+                <td>
+                    <button id="id-btn-calcular-promedio">Calcular Promedio</button> 
+                <td colspan="3">
+                     <span id="id-mostrar-promedio">0.00</span>
+                </td>
+            </tr>
+            <!-- Fila para mostrar aprobados y reprobados -->
+            <tr>
+               <td><button id="id-btn-aprobados">Aprobados</button></td> <style> ::backdrop { background-color: #44c6b9; }</style>
+               <td><button id="id-btn-reprobados">Reprobados</button></td> <style> button { background-color: #44c6b9; }</style>
+               <td>
+                    <span id="id-mostrar-aprobados">Aprobados.. </span>
+                    <span id="id-mostrar-reprobados">Reprobados.. </span>
+               </td>
+            </tr>
+        </tbody>
+     </table>
+     <style> table { background-color: #43a89e; }</style>
+
+    <script>
+        // Declaración del vector donde se guardarán las notas
+        const vectorNotas = []
+        // Definimos el límite máximo de notas que se pueden ingresar
+        const LIMITE_NOTAS = 12
+        // Contador de notas ingresadas
+        let contador = 0
+
+        // Capturamos los elementos del DOM por su ID
+        const txtNota = document.getElementById("id-txt-nota");
+        const btnAgregar = document.getElementById("id-btn-agregar");
+        const btnPresentar = document.getElementById("id-btn-presentar");
+        const mostrarNotas = document.getElementById("id-mostrar-notas");
+        const btnAprobados = document.getElementById("id-btn-aprobados");
+        const mostrarAprobados = document.getElementById("id-mostrar-aprobados");
+        const btnReprobados = document.getElementById("id-btn-reprobados");
+        const mostrarReprobados = document.getElementById("id-mostrar-reprobados");
+        const btnCalcularPromedio = document.getElementById("id-btn-calcular-promedio");
+        const mostrarPromedio = document.getElementById("id-mostrar-promedio");
+
+        // Evento para el botón "Agregar"
+        btnAgregar.addEventListener("click",()=>{
+            // Verificamos que no se supere el límite de notas
+            if (contador < LIMITE_NOTAS) {
+                // Extraemos la nota de la caja de texto
+                const nota = parseFloat(txtNota.value);
+                // Guardamos la nota en el vector
+                vectorNotas.push(nota);
+                // Limpiamos la caja de texto
+                txtNota.value = '';
+                // Incrementamos el contador
+                contador ++;
+                // Mostramos el vector en la consola
+                console.log(vectorNotas);
+            }
+            else{
+                // Si se supera el límite, mostramos una alerta
+                alert("El limite de notas a ingresar son: " + LIMITE_NOTAS )
+            }
+        });
+
+        // Evento para el botón "Presentar" → muestra todas las notas
+        btnPresentar.addEventListener('click',()=>{
+            mostrarNotas.innerHTML = vectorNotas.join('; ')
+        });
+
+        // Evento para el botón "Calcular Promedio"
+        btnCalcularPromedio.addEventListener('click', ()=>{
+            let promedio = 0;
+            let suma = 0
+
+            // Recorremos el vector y sumamos todas las notas
+            for(let i = 0; i < vectorNotas.length; i++){
+                suma = suma + vectorNotas[i];
+            }
+            // Calculamos el promedio
+            promedio = suma/vectorNotas.length;
+            // Lo mostramos en pantalla
+            mostrarPromedio.innerHTML = promedio;
+
+            // *** IMPORTANTE ***
+            // Aquí dentro tienes los eventos de aprobados y reprobados,
+            // lo cual significa que SOLO se podrán usar después de calcular el promedio.
+            // Lo ideal es sacarlos fuera de esta función, pero así estaba en tu código.
+
+            // Evento para el botón "Aprobados"
+            btnAprobados.addEventListener("click", ()=>{
+                let aprobados = 0;
+                for (let i = 0; i < vectorNotas.length; i++) {
+                    if (vectorNotas[i] >= 7) {
+                        aprobados++;
+                    }
+                }
+                mostrarAprobados.innerHTML = "Aprobados: " + aprobados;
+            });
+
+            // Evento para el botón "Reprobados"
+            btnReprobados.addEventListener("click", ()=>{
+                let reprobados = 0;
+                for (let i = 0; i < vectorNotas.length; i++) {
+                    if (vectorNotas[i] <7) {
+                        reprobados++;
+                    }
+                }
+                mostrarReprobados.innerHTML = "Reprobados: " + reprobados;
+            });
+        });
+
+    </script>
+</body>
+</html>
